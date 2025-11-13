@@ -1,0 +1,31 @@
+public class FindPattern {
+    public static void main(String[] args) {
+        String text = "Brute Force Brute Force Brute Force";
+        String pattern = "Force";
+
+        int count = findPattern(text, pattern);
+        System.out.println("pattern found: " + count);
+    }
+
+    public static int findPattern(String text, String pattern) {
+        int textLength = text.length();
+        int patternLength = pattern.length();
+        int count = 0;
+
+        for (int i = 0; i <= textLength - patternLength; i++) {
+            int j;
+
+            for (j = 0; j < patternLength; j++) {
+                if (text.charAt(i + j) != pattern.charAt(j)) {
+                    break;
+                }
+            }
+
+            if (j == patternLength) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}
